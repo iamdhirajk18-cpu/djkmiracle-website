@@ -312,11 +312,11 @@ html,body{overflow-x:clip}
 </div></section>
 
 <section id="work" class="reels-sec" hidden><div class="wrap io">
-  <div class="rhead"><div><div class="tag rv">Our work</div><h2 class="d sh2 rv">Reels &amp; <span class="grad">campaigns.</span></h2></div>
-  <div class="rnav rv"><button class="rb" data-d="-1" aria-label="Previous reels">&larr;</button><button class="rb" data-d="1" aria-label="Next reels">&rarr;</button></div></div>
+  <div class="rhead"><div><div class="tag rv">Our work</div><h2 class="d sh2 rv">Campaigns &amp; <span class="grad">ad films.</span></h2></div>
+  <div class="rnav rv"><button class="rb" data-d="-1" aria-label="Previous">&larr;</button><button class="rb" data-d="1" aria-label="Next">&rarr;</button></div></div>
   <div class="chips rv" id="chips" role="tablist" aria-label="Filter work"></div>
 </div>
-<div class="rail" id="rail" aria-label="Reels"></div>
+<div class="rail" id="rail" aria-label="Campaigns and ad films"></div>
 </section>
 
 <section id="process"><div class="wrap io">
@@ -474,12 +474,12 @@ function openLB(r){lbf.textContent='';lbf.className='lbf';let n;
   else if(r.type==='facebook'){n=el('iframe');n.src='https://www.facebook.com/plugins/video.php?href='+encodeURIComponent(okUrl(r.url))+'&show_text=false&autoplay=true';n.setAttribute('allow','autoplay; encrypted-media; fullscreen')}
   else if(r.type==='video'){n=el('video');n.src=okMedia(r.src);n.controls=true;n.autoplay=true;n.playsInline=true;if(r.poster)n.poster=okMedia(r.poster)}
   else {n=el('img');n.src=okMedia(r.src);n.alt=r.title||''}
-  n.title=r.title||'Reel';lbf.append(n);lbt.textContent=[r.title,r.brand].filter(Boolean).join(' · ');lb.hidden=false;document.body.style.overflow='hidden';document.getElementById('lbx').focus()}
+  n.title=r.title||'Campaign';lbf.append(n);lbt.textContent=[r.title,r.brand].filter(Boolean).join(' · ');lb.hidden=false;document.body.style.overflow='hidden';document.getElementById('lbx').focus()}
 function closeLB(){lb.hidden=true;lbf.textContent='';document.body.style.overflow=''}
 document.getElementById('lbx').onclick=closeLB;lb.addEventListener('click',e=>{if(e.target===lb)closeLB()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)closeLB()});
 const SRC={instagram:'Instagram',youtube:'YouTube',facebook:'Facebook',video:'Film',image:'Still'};
 let vio;
-function card(r){const c=el('div','reel');c.tabIndex=0;c.setAttribute('role','button');c.setAttribute('aria-label','Watch '+(r.title||'reel'));c.dataset.cat=r.category||'';
+function card(r){const c=el('div','reel');c.tabIndex=0;c.setAttribute('role','button');c.setAttribute('aria-label','Watch '+(r.title||'campaign'));c.dataset.cat=r.category||'';
   const cover=okMedia(r.poster)||(r.type==='youtube'?'https://i.ytimg.com/vi/'+encodeURIComponent(r.ref)+'/hqdefault.jpg':'');
   if(r.type==='video'){const v=el('video');v.muted=true;v.loop=true;v.playsInline=true;v.preload='none';v.src=okMedia(r.src);if(cover)v.poster=cover;v.setAttribute('aria-hidden','true');c.append(v);vio&&vio.observe(v)}
   else if(r.type==='image'){const i=el('img');i.src=okMedia(r.src);i.alt=r.title||'';i.loading='lazy';c.append(i)}

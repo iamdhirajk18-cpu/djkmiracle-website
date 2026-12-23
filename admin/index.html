@@ -98,7 +98,7 @@ dialog h2{font-size:24px;margin-bottom:6px}
   <div class="box">
     <img src="/logo-white.png" alt="DJK Miracle" style="height:28px">
     <h1>Website admin</h1>
-    <p>Add reels, videos and photos, and edit your social links. Changes go live on djkmiracle.com about a minute after you publish.</p>
+    <p>Add campaign videos and photos, and edit your social links. Changes go live on djkmiracle.com about a minute after you publish.</p>
     <form id="loginForm">
       <label for="tok">GitHub access key</label>
       <input id="tok" type="password" autocomplete="off" placeholder="github_pat_…" required>
@@ -131,17 +131,17 @@ dialog h2{font-size:24px;margin-bottom:6px}
 
 <main class="wrap">
   <div class="tabs" role="tablist">
-    <button class="tab" role="tab" data-tab="media" aria-selected="true">Reels &amp; media</button>
+    <button class="tab" role="tab" data-tab="media" aria-selected="true">Campaigns &amp; media</button>
     <button class="tab" role="tab" data-tab="links" aria-selected="false">Social links</button>
   </div>
 
   <section data-panel="media">
     <div class="bar">
-      <div><h2>Reels &amp; media</h2><p class="hint">Shown on the homepage in this order, in a 9:16 reel row. Tip: Instagram or YouTube links are best for reels; they cost no hosting.</p></div>
-      <button class="btn pri" id="addBtn">+ Add reel / photo</button>
+      <div><h2>Campaigns &amp; media</h2><p class="hint">Shown on the homepage under “Campaigns &amp; ad films”, in this order, as vertical 9:16 cards (reel format). Tip: Instagram or YouTube links cost no hosting.</p></div>
+      <button class="btn pri" id="addBtn">+ Add campaign</button>
     </div>
     <div class="grid" id="grid"></div>
-    <div class="empty" id="empty" hidden>No reels yet. Click <b>+ Add reel / photo</b> to add your first one.<br>The “Our work” section stays hidden on the site until you publish at least one.</div>
+    <div class="empty" id="empty" hidden>Nothing added yet. Click <b>+ Add campaign</b> to add your first ad film or photo.<br>The “Campaigns &amp; ad films” section stays hidden on the site until you publish at least one.</div>
   </section>
 
   <section data-panel="links" hidden>
@@ -178,8 +178,8 @@ dialog h2{font-size:24px;margin-bottom:6px}
 <!-- ============ add / edit dialog ============ -->
 <dialog id="dlg">
   <form id="itemForm" method="dialog">
-    <h2 id="dlgTitle">Add reel / photo</h2>
-    <p class="hint">Vertical 9:16 looks best.</p>
+    <h2 id="dlgTitle">Add campaign</h2>
+    <p class="hint">Vertical 9:16 (reel format) looks best.</p>
     <div class="seg" id="kindSeg">
       <label><input type="radio" name="kind" value="link" checked>Paste a link</label>
       <label><input type="radio" name="kind" value="video">Upload video</label>
@@ -340,7 +340,7 @@ function openDlg(i){
   editing=i;const r=i>=0?data.reels[i]:null;draft={};$('dlgErr').textContent='';$('itemForm').reset();
   ['videoThumb','imageThumb','coverThumb'].forEach(t=>{$(t).hidden=true;$(t).textContent=''});
   $('videoLbl').textContent='Tap to choose a video';$('imageLbl').textContent='Tap to choose a photo';$('coverLbl').textContent='Tap to choose a cover';
-  $('dlgTitle').textContent=r?'Edit item':'Add reel / photo';$('save').textContent=r?'Save':'Add';
+  $('dlgTitle').textContent=r?'Edit campaign':'Add campaign';$('save').textContent=r?'Save':'Add';
   const k=r?(r.type==='video'?'video':r.type==='image'?'image':'link'):'link';
   document.querySelector('input[name=kind][value='+k+']').checked=true;document.querySelectorAll('input[name=kind]').forEach(x=>x.disabled=!!r);
   if(r){$('f_url').value=r.type==='video'||r.type==='image'?'':r.url||'';$('f_title').value=r.title||'';$('f_brand').value=r.brand||'';$('f_cat').value=r.category||'';$('f_vis').checked=r.visible!==false;
