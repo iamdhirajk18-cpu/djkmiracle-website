@@ -13,3 +13,14 @@ video and photos) and edit social links. It signs in with a GitHub fine-grained
 personal access token limited to this repository (Contents: read and write), and
 publishes by committing `content.json` and files under `media/` to `main`.
 Render then redeploys automatically. The homepage reads `content.json` at load.
+
+## Instagram auto-feed
+
+`.github/workflows/instagram-sync.yml` runs `scripts/ig-sync.mjs` every 3 hours (and on
+demand). It reads @djkmiracle's own posts (`/{ig-user-id}/media`) and accepted collab
+posts (`/{ig-user-id}/collaborative_media`) through the Instagram API with Facebook
+Login, saves cover images to `media/ig/`, and writes `instagram.json`. The homepage
+merges them into "Campaigns & ad films"; each card links to the post on Instagram.
+Repository secret required: `IG_TOKEN` (a long-lived or system-user token with
+`instagram_basic`, `pages_show_list`, `pages_read_engagement`). `IG_USER_ID` is optional.
+With no `IG_TOKEN` the job exits without changes.

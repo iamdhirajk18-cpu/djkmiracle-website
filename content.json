@@ -10,5 +10,12 @@
     "whatsapp": "",
     "email": "contact@djkmiracle.com"
   },
-  "reels": []
+  "reels": [],
+  "instagramFeed": {
+    "enabled": true,
+    "own": true,
+    "collabs": true,
+    "max": 12,
+    "hidden": []
+  }
 }

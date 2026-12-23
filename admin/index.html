@@ -112,7 +112,7 @@ dialog h2{font-size:24px;margin-bottom:6px}
         <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> (sign in to GitHub if asked).</li>
         <li><b>Token name:</b> <code>DJK website admin</code>. <b>Expiration:</b> pick 1 year (or the longest offered).</li>
         <li><b>Repository access:</b> choose <b>Only select repositories</b> → pick <code>djkmiracle-website</code>.</li>
-        <li><b>Permissions → Repository permissions → Contents:</b> set to <b>Read and write</b>. Leave everything else.</li>
+        <li><b>Permissions → Repository permissions → Contents:</b> set to <b>Read and write</b>. Optional: <b>Actions: Read and write</b> to use the “Check Instagram now” button. Leave everything else.</li>
         <li>Click <b>Generate token</b>, copy it, paste it above, and sign in.</li>
       </ol>
       <p style="margin-top:10px;font-size:13px">The key only works on the website repository. Never share it. If it leaks, delete it on the same GitHub page and make a new one.</p>
@@ -132,6 +132,7 @@ dialog h2{font-size:24px;margin-bottom:6px}
 <main class="wrap">
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" data-tab="media" aria-selected="true">Campaigns &amp; media</button>
+    <button class="tab" role="tab" data-tab="insta" aria-selected="false">Instagram auto-feed</button>
     <button class="tab" role="tab" data-tab="links" aria-selected="false">Social links</button>
   </div>
 
@@ -142,6 +143,23 @@ dialog h2{font-size:24px;margin-bottom:6px}
     </div>
     <div class="grid" id="grid"></div>
     <div class="empty" id="empty" hidden>Nothing added yet. Click <b>+ Add campaign</b> to add your first ad film or photo.<br>The “Campaigns &amp; ad films” section stays hidden on the site until you publish at least one.</div>
+  </section>
+
+  <section data-panel="insta" hidden>
+    <div class="bar">
+      <div><h2>Instagram auto-feed</h2><p class="hint">Posts from @djkmiracle and collab posts you accept appear on the website automatically (checked every 3 hours). Each card opens the post on Instagram.</p></div>
+      <button class="btn" id="syncNow">Check Instagram now</button>
+    </div>
+    <div class="card">
+      <div class="two">
+        <div class="check"><input id="ig_enabled" type="checkbox"><span>Show Instagram posts on the website</span></div>
+        <div class="check"><input id="ig_collabs" type="checkbox"><span>Include collab posts</span></div>
+        <div class="check"><input id="ig_own" type="checkbox"><span>Include our own posts</span></div>
+        <div><label for="ig_max">How many to show</label><select id="ig_max"><option>6</option><option>9</option><option>12</option><option>18</option><option>24</option><option>30</option></select></div>
+      </div>
+      <p class="hint" id="igStatus" style="margin-top:16px"></p>
+    </div>
+    <div class="grid" id="igGrid"></div>
   </section>
 
   <section data-panel="links" hidden>
@@ -256,7 +274,8 @@ async function load(){
   saved=JSON.stringify(data);pending={};
   existingMedia=new Set(data.reels.flatMap(r=>[r.src,r.poster]).filter(p=>p&&p.startsWith('media/')));
   LINK_KEYS.forEach(k=>$('l_'+k).value=data.links[k]||'');
-  render();
+  igCfg();saved=JSON.stringify(data);
+  render();loadIg();
 }
 function dirty(){return JSON.stringify(data)!==saved}
 function setStatus(m,cls){const s=$('status');s.className='st'+(cls?' '+cls:'');s.innerHTML='';if(cls==='dirty'){s.append(el('span','dot'))}s.append(document.createTextNode(m))}
@@ -308,6 +327,30 @@ function render(){
 }
 function move(i,d){const j=i+d;[data.reels[i],data.reels[j]]=[data.reels[j],data.reels[i]];render()}
 function dropMedia(r){[r.src,r.poster].forEach(p=>{if(p&&pending[p]){URL.revokeObjectURL(pending[p].url);delete pending[p]}})}
+
+// ---------- instagram feed ----------
+let igFeed=null;
+function igCfg(){data.instagramFeed=Object.assign({enabled:true,own:true,collabs:true,max:12,hidden:[]},data.instagramFeed||{});return data.instagramFeed}
+async function loadIg(){try{const r=await fetch('/instagram.json?t='+Date.now(),{cache:'no-store'});igFeed=r.ok?await r.json():null}catch(e){igFeed=null}renderIg()}
+function renderIg(){
+  const c=igCfg();$('ig_enabled').checked=c.enabled!==false;$('ig_collabs').checked=c.collabs!==false;$('ig_own').checked=c.own!==false;$('ig_max').value=String(c.max||12);
+  const items=(igFeed&&igFeed.items)||[];const st=$('igStatus');
+  st.textContent=!igFeed||!igFeed.syncedAt?'Not connected yet: no posts have been fetched. Finish the Instagram connection steps first.':'Last change fetched: '+new Date(igFeed.syncedAt).toLocaleString('en-IN')+' · '+items.length+' posts ('+items.filter(i=>i.collab).length+' collabs). Hidden: '+(c.hidden||[]).length+'.';
+  const g=$('igGrid');g.textContent='';
+  items.forEach(i=>{const off=(c.hidden||[]).includes(i.id)||(i.collab?c.collabs===false:c.own===false);const it=el('div','item'+(off?' off':''));const pv=el('div','pv');
+    if(i.cover&&/^media\/ig\/\d+\.jpg$/.test(i.cover)){const im=el('img');im.src='/'+i.cover;im.alt='';im.loading='lazy';pv.append(im)}else pv.append(el('div','gl','◎'));
+    pv.append(el('div','ty',i.collab?'Collab':'Instagram'));it.append(pv);
+    const inf=el('div','inf');inf.append(el('b','',(i.caption||'').split('\n')[0]||'(no caption)'));inf.append(el('span','',(i.collab&&i.owner?'by @'+i.owner+' · ':'')+(i.timestamp?new Date(i.timestamp).toLocaleDateString('en-IN'):'')));it.append(inf);
+    const a=el('div','acts');const hid=(c.hidden||[]).includes(i.id);
+    const b=el('button','btn sm',hid?'Show on site':'Hide from site');b.type='button';b.onclick=()=>{c.hidden=hid?c.hidden.filter(x=>x!==i.id):[...(c.hidden||[]),i.id];renderIg();refreshDock()};a.append(b);
+    const o=el('a','btn sm','Open ↗');o.href=/^https:\/\/www\.instagram\.com\//.test(i.permalink)?i.permalink:'#';o.target='_blank';o.rel='noopener';a.append(o);it.append(a);g.append(it)});
+}
+['ig_enabled','ig_collabs','ig_own'].forEach(k=>$(k).onchange=()=>{const c=igCfg();c[k.slice(3)]=$(k).checked;renderIg();refreshDock()});
+$('ig_max').onchange=()=>{igCfg().max=+$('ig_max').value;refreshDock()};
+$('syncNow').onclick=async()=>{const b=$('syncNow');b.disabled=true;b.textContent='Asking Instagram…';
+  try{await gh('/actions/workflows/instagram-sync.yml/dispatches',{method:'POST',body:JSON.stringify({ref:BRANCH})});toast('Checking Instagram. New posts appear in about 2 minutes.');setTimeout(loadIg,120000)}
+  catch(er){toast(er.status===403||er.status===404?'Your access key cannot start a check. It still runs every 3 hours by itself.':'Could not start: '+er.message)}
+  b.disabled=false;b.textContent='Check Instagram now'};
 
 // ---------- tabs + links ----------
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));document.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==t.dataset.tab)});
