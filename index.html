@@ -16,6 +16,7 @@
 <meta property="og:url" content="https://djkmiracle.com/">
 <meta property="og:image" content="https://djkmiracle.com/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"DJK Miracle Pvt. Ltd.","alternateName":"DJK Miracle","url":"https://djkmiracle.com/","logo":"https://djkmiracle.com/apple-touch-icon.png","email":"contact@djkmiracle.com","description":"Entertainment and brand partnerships: ad films, celebrity and artist collaborations, brand endorsements.","sameAs":["https://www.instagram.com/djkmiracle/"],"subOrganization":{"@type":"Brand","name":"Miracle Eyewear","sameAs":["https://www.instagram.com/miracleeyewear/","https://www.facebook.com/miracleeyewear/"]}}</script>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 @property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
@@ -163,6 +164,57 @@ footer .wrap{display:flex;justify-content:space-between}
 body.intro-on .hero *{animation-play-state:paused!important}
 body.intro-on{overflow:hidden}
 
+
+/* ===== reels ===== */
+.reels-sec{padding-bottom:60px}
+.rhead{display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
+.rhead .sh2{margin-bottom:28px}
+.rnav{display:flex;gap:10px;margin-bottom:40px}
+.rb{width:56px;height:56px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.04);color:#fff;font-size:20px;backdrop-filter:blur(10px);transition:background .3s,border-color .3s}
+.rb:hover{background:linear-gradient(135deg,var(--blue),var(--pink));border-color:transparent}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px}
+.chip{padding:10px 18px;border-radius:100px;border:1px solid rgba(255,255,255,.16);background:transparent;color:#c9c7e6;font:500 13px "Space Grotesk";letter-spacing:.06em}
+.chip[aria-selected=true]{background:#fff;color:#06060d;border-color:#fff}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px max(48px,calc((100vw - 1320px)/2 + 48px)) 30px;scrollbar-width:none;scroll-padding:0 max(48px,calc((100vw - 1320px)/2 + 48px))}
+.rail::-webkit-scrollbar{display:none}
+.reel{flex:0 0 clamp(230px,21vw,300px);aspect-ratio:9/16;border-radius:26px;position:relative;overflow:hidden;scroll-snap-align:start;border:1px solid var(--line);background:radial-gradient(120% 80% at 30% 0%,#8b3dff55,transparent 60%),linear-gradient(170deg,#191233,#09090f);cursor:pointer;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s;opacity:0;transform:translateY(40px)}
+.reel.on{opacity:1;transform:none}
+.reel:hover{transform:translateY(-8px);box-shadow:0 30px 80px -30px #ff2e8888}
+.reel:nth-child(3n+2){background:radial-gradient(120% 80% at 70% 0%,#3d5afe66,transparent 60%),linear-gradient(170deg,#0f1736,#09090f)}
+.reel:nth-child(3n+3){background:radial-gradient(120% 80% at 50% 0%,#00e5ff40,transparent 60%),linear-gradient(170deg,#0c1d24,#08080e)}
+.reel img,.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(4,4,10,.92));pointer-events:none}
+.reel .meta{position:absolute;left:20px;right:20px;bottom:20px;z-index:2}
+.reel small{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);margin-bottom:8px}
+.reel h4{font-family:Syne;font-size:21px;font-weight:700;line-height:1.1}
+.reel .by{font-size:13px;color:#b9b7d6;margin-top:6px}
+.reel .pb{position:absolute;top:50%;left:50%;width:66px;height:66px;margin:-33px 0 0 -33px;border-radius:50%;border:1px solid rgba(255,255,255,.45);display:grid;place-items:center;backdrop-filter:blur(10px);background:rgba(255,255,255,.08);z-index:2;font-size:20px;transition:transform .3s}
+.reel:hover .pb{transform:scale(1.12)}
+.reel .src{position:absolute;top:16px;left:16px;z-index:2;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px;border-radius:100px;background:rgba(0,0,0,.45);backdrop-filter:blur(8px)}
+.reel .glyph{position:absolute;top:38%;left:50%;transform:translate(-50%,-50%);opacity:.18;width:42%}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:300;background:rgba(3,3,8,.88);backdrop-filter:blur(18px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px}
+.lb[hidden]{display:none}
+.lbf{height:min(82vh,860px);aspect-ratio:9/16;max-width:100%;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 40px 120px -20px #000}
+.lbf.ig{aspect-ratio:auto;width:min(420px,100%);background:#fff;overflow:auto}
+.lbf iframe,.lbf video,.lbf img{width:100%;height:100%;border:0;display:block;object-fit:contain}
+.lbf.ig iframe{height:760px}
+.lbt{color:#c9c7e6;font-size:14px;text-align:center}
+.lbx{position:absolute;top:18px;right:22px;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;font-size:26px}
+/* socials */
+.socials{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:34px}
+.soc{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border-radius:100px;border:1px solid rgba(255,255,255,.16);color:#fff;text-decoration:none;font-size:15px;background:rgba(255,255,255,.03);transition:background .3s,border-color .3s}
+.soc:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.35)}
+.soc svg{width:18px;height:18px;fill:currentColor}
+.vlinks{display:flex;gap:10px;flex-wrap:wrap}
+.fsoc{display:flex;gap:18px;flex-wrap:wrap}.fsoc a{color:inherit;text-decoration:none}.fsoc a:hover{color:#fff}
+@media (max-width:700px){
+ .rnav{display:none}
+ .rail{padding:6px 28px 26px;scroll-padding:0 28px;gap:14px}
+ .reel{flex-basis:72vw}
+ .lbx{top:12px;right:12px}
+ .lbf{height:auto;width:100%;max-height:80vh}
+}
 /* ===== responsive ===== */
 html,body{overflow-x:clip}
 @media (max-width:1000px){
@@ -208,9 +260,9 @@ html,body{overflow-x:clip}
   <button class="skip" id="skip">Skip</button>
   <div class="lockup" id="lockup">
     <div class="emb" id="emb"><div class="halo"></div><div class="ring"></div><div class="ring r2"></div>
-      <img src="emblem-white.png" alt=""><img class="g" src="emblem-gold.png" alt="">
-      <div class="shine" style="-webkit-mask-image:url(emblem-gold.png);mask-image:url(emblem-gold.png)"></div></div>
-    <div class="wm" id="wm"><img src="wordmark-gold.png" alt="DJK Miracle"><div class="shine" style="-webkit-mask-image:url(wordmark-gold.png);mask-image:url(wordmark-gold.png)"></div></div>
+      <img src="emblem-white.webp" alt=""><img class="g" src="emblem-gold.webp" alt="">
+      <div class="shine" style="-webkit-mask-image:url(emblem-gold.webp);mask-image:url(emblem-gold.webp)"></div></div>
+    <div class="wm" id="wm"><img src="wordmark-gold.webp" alt="DJK Miracle"><div class="shine" style="-webkit-mask-image:url(wordmark-gold.webp);mask-image:url(wordmark-gold.webp)"></div></div>
   </div>
   <div class="itag">Entertainment &amp; Brand Partnerships</div>
   <div class="iword">Brands · Stars · Stories</div>
@@ -220,7 +272,7 @@ html,body{overflow-x:clip}
 
 <nav>
   <img src="logo-white.png" alt="DJK Miracle" style="height:30px;display:block">
-  <a href="#services">Services</a><a href="#process">Process</a><a href="#contact">Contact</a>
+  <a href="#work" id="navwork" hidden>Work</a><a href="#services">Services</a><a href="#process">Process</a><a href="#contact">Contact</a>
   <a class="pill" href="#contact">Start a project →</a>
 </nav>
 
@@ -259,17 +311,13 @@ html,body{overflow-x:clip}
   </div>
 </div></section>
 
-<!-- SELECTED WORK: switch on when real ad films are ready
-<section id="work" style="padding-top:40px"><div class="wrap io">
-  <div class="tag rv">Selected work</div>
-  <h2 class="d sh2 rv">Recent campaigns</h2>
-  <div class="work">
-    <div class="w rv"><div class="pl">▶</div><div><small>Ad Film</small><h4>Project title</h4></div></div>
-    <div class="w rv"><div class="pl">▶</div><div><small>Celebrity Campaign</small><h4>Project title</h4></div></div>
-    <div class="w rv"><div class="pl">▶</div><div><small>Endorsement</small><h4>Project title</h4></div></div>
-  </div>
-</div></section>
--->
+<section id="work" class="reels-sec" hidden><div class="wrap io">
+  <div class="rhead"><div><div class="tag rv">Our work</div><h2 class="d sh2 rv">Reels &amp; <span class="grad">campaigns.</span></h2></div>
+  <div class="rnav rv"><button class="rb" data-d="-1" aria-label="Previous reels">&larr;</button><button class="rb" data-d="1" aria-label="Next reels">&rarr;</button></div></div>
+  <div class="chips rv" id="chips" role="tablist" aria-label="Filter work"></div>
+</div>
+<div class="rail" id="rail" aria-label="Reels"></div>
+</section>
 
 <section id="process"><div class="wrap io">
   <div class="tag rv">How we work</div>
@@ -295,17 +343,19 @@ html,body{overflow-x:clip}
 <section style="padding:20px 0"><div class="wrap io">
   <div class="ven rv"><div class="orb" style="right:auto;left:55%;bottom:-180px;opacity:.5"></div>
     <div><div class="tag">Our ventures</div><h3 class="d">Miracle<br>Eyewear</h3></div>
-    <a class="pill ghost" href="https://www.instagram.com/miracleeyewear/" target="_blank" rel="noopener">@miracleeyewear ↗</a></div>
+    <div class="vlinks" id="vlinks"><a class="pill ghost" href="https://www.instagram.com/miracleeyewear/" target="_blank" rel="noopener">@miracleeyewear ↗</a></div></div>
 </div></section>
 
 <section class="cta" id="contact"><div class="wrap io">
   <div class="tag rv">Contact</div>
   <h2 class="d rv">Let's make it <span class="grad">iconic.</span></h2>
-  <a class="mail rv" href="mailto:contact@djkmiracle.com">contact@djkmiracle.com ↗</a>
+  <a class="mail rv" id="mail" href="mailto:contact@djkmiracle.com">contact@djkmiracle.com ↗</a>
+  <div class="socials rv" id="socials"></div>
 </div></section>
 
-<footer><div class="wrap"><span><img src="logo-white.png" alt="DJK Miracle" style="height:22px;vertical-align:middle;margin-right:14px;opacity:.8">© 2026 DJK Miracle Pvt. Ltd.</span><span><a href="https://www.instagram.com/djkmiracle/" target="_blank" rel="noopener" style="color:inherit">Instagram @djkmiracle</a> · <a href="mailto:contact@djkmiracle.com" style="color:inherit">contact@djkmiracle.com</a></span></div></footer>
+<footer><div class="wrap"><span><img src="logo-white.png" alt="DJK Miracle" style="height:22px;vertical-align:middle;margin-right:14px;opacity:.8">© 2026 DJK Miracle Pvt. Ltd.</span><span class="fsoc" id="fsoc"><a href="https://www.instagram.com/djkmiracle/" target="_blank" rel="noopener">Instagram</a><a href="mailto:contact@djkmiracle.com">contact@djkmiracle.com</a></span></div></footer>
 
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Watch"><button class="lbx" id="lbx" aria-label="Close">&times;</button><div class="lbf" id="lbf"></div><div class="lbt" id="lbt"></div></div>
 <script>
 // ===== welcome intro v3: white logo -> gold -> fairy dust forms MIRACLE -> iris opens =====
 (function(){
@@ -393,6 +443,67 @@ const dpr=Math.min(devicePixelRatio,1.5);let sx=mx,sy=my;
 const fit=()=>{cv.width=cv.clientWidth*dpr;cv.height=cv.clientHeight*dpr;gl.viewport(0,0,cv.width,cv.height)};fit();addEventListener('resize',fit);
 const t0=performance.now();(function f(){sx+=(mx-sx)*.05;sy+=(my-sy)*.05;gl.uniform2f(ur,cv.width,cv.height);gl.uniform1f(ut,(performance.now()-t0)/1000+(window.T0||0));gl.uniform2f(um,sx*dpr,sy*dpr);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);requestAnimationFrame(f)})();
 }
+
+// ===== content: reels + links (edited at /admin) =====
+(function(){
+const IC={instagram:'<svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.1a6.7 6.7 0 100 13.4 6.7 6.7 0 000-13.4zm0 11a4.3 4.3 0 110-8.6 4.3 4.3 0 010 8.6zm7-11.3a1.6 1.6 0 11-3.2 0 1.6 1.6 0 013.2 0z"/></svg>',
+facebook:'<svg viewBox="0 0 24 24"><path d="M24 12a12 12 0 10-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0024 12z"/></svg>',
+youtube:'<svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 00.5 6.2 31 31 0 000 12a31 31 0 00.5 5.8 3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1A31 31 0 0024 12a31 31 0 00-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>',
+whatsapp:'<svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.8.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8a9.8 9.8 0 01-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1112 21.8zM12 0a12 12 0 00-10.3 18L0 24l6.2-1.6A12 12 0 1012 0z"/></svg>',
+email:'<svg viewBox="0 0 24 24"><path d="M2 4h20a2 2 0 012 2v12a2 2 0 01-2 2H2a2 2 0 01-2-2V6a2 2 0 012-2zm10 8.4L2.6 6H21.4zM2 8v10h20V8l-10 6.8z"/></svg>',
+web:'<svg viewBox="0 0 24 24"><path d="M12 0a12 12 0 100 24 12 12 0 000-24zm7.9 7h-3.4a18 18 0 00-1.6-4.5A9.6 9.6 0 0119.9 7zM12 2.4c.9 1.2 1.7 2.8 2.1 4.6H9.9c.4-1.8 1.2-3.4 2.1-4.6zM2.7 14a9.7 9.7 0 010-4h3.7a20 20 0 000 4zm1.4 3h3.4a18 18 0 001.6 4.5A9.6 9.6 0 014.1 17zM7.5 7H4.1a9.6 9.6 0 015-4.5A18 18 0 007.5 7zM12 21.6c-.9-1.2-1.7-2.8-2.1-4.6h4.2c-.4 1.8-1.2 3.4-2.1 4.6zm2.5-7H9.5a17 17 0 010-4.6h5a17 17 0 010 4.6zm.4 6.9a18 18 0 001.6-4.5h3.4a9.6 9.6 0 01-5 4.5zm2.7-7.5a20 20 0 000-4h3.7a9.7 9.7 0 010 4z"/></svg>'};
+const okUrl=u=>{try{const x=new URL(u);return x.protocol==='https:'?x.href:''}catch(e){return ''}};
+const okMedia=p=>typeof p==='string'&&/^media\/[A-Za-z0-9._-]+$/.test(p)?'/'+p:'';
+const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
+function link(href,label,icon,cls){const a=el('a',cls||'soc');a.href=href;if(!href.startsWith('mailto:')){a.target='_blank';a.rel='noopener'}a.innerHTML=icon?IC[icon]:'';a.append(document.createTextNode(label));return a}
+function waUrl(n){const d=String(n||'').replace(/\D/g,'');return d.length>=10?'https://wa.me/'+(d.length===10?'91'+d:d):''}
+function renderLinks(L){
+  const email=/^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(L.email||'')?L.email:'contact@djkmiracle.com';
+  const m=document.getElementById('mail');m.href='mailto:'+email;m.textContent=email+' ↗';
+  const S=[[okUrl(L.instagram),'Instagram','instagram'],[okUrl(L.facebook),'Facebook','facebook'],[okUrl(L.youtube),'YouTube','youtube'],[waUrl(L.whatsapp),'WhatsApp','whatsapp']].filter(x=>x[0]);
+  const so=document.getElementById('socials');so.textContent='';S.forEach(x=>so.append(link(x[0],x[1],x[2])));
+  const f=document.getElementById('fsoc');f.textContent='';S.forEach(x=>f.append(link(x[0],x[1],null,' ')));f.append(link('mailto:'+email,email,null,' '));
+  const V=[[okUrl(L.eyewearInstagram),'Instagram ↗'],[okUrl(L.eyewearWebsite),'Website ↗'],[okUrl(L.eyewearFacebook),'Facebook ↗']].filter(x=>x[0]);
+  const v=document.getElementById('vlinks');if(V.length){v.textContent='';V.forEach(x=>v.append(link(x[0],x[1],null,'pill ghost')))}
+  const ld=document.querySelector('script[type="application/ld+json"]');try{const j=JSON.parse(ld.textContent);j.sameAs=[okUrl(L.instagram),okUrl(L.facebook),okUrl(L.youtube)].filter(Boolean);j.email=email;ld.textContent=JSON.stringify(j)}catch(e){}
+}
+const lb=document.getElementById('lb'),lbf=document.getElementById('lbf'),lbt=document.getElementById('lbt');
+function openLB(r){lbf.textContent='';lbf.className='lbf';let n;
+  if(r.type==='instagram'){lbf.classList.add('ig');n=el('iframe');n.src='https://www.instagram.com/'+(r.kind==='p'?'p':'reel')+'/'+encodeURIComponent(r.ref)+'/embed/';n.setAttribute('allow','autoplay; encrypted-media');n.setAttribute('scrolling','no')}
+  else if(r.type==='youtube'){n=el('iframe');n.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(r.ref)+'?autoplay=1&playsinline=1&rel=0';n.setAttribute('allow','autoplay; encrypted-media; fullscreen')}
+  else if(r.type==='facebook'){n=el('iframe');n.src='https://www.facebook.com/plugins/video.php?href='+encodeURIComponent(okUrl(r.url))+'&show_text=false&autoplay=true';n.setAttribute('allow','autoplay; encrypted-media; fullscreen')}
+  else if(r.type==='video'){n=el('video');n.src=okMedia(r.src);n.controls=true;n.autoplay=true;n.playsInline=true;if(r.poster)n.poster=okMedia(r.poster)}
+  else {n=el('img');n.src=okMedia(r.src);n.alt=r.title||''}
+  n.title=r.title||'Reel';lbf.append(n);lbt.textContent=[r.title,r.brand].filter(Boolean).join(' · ');lb.hidden=false;document.body.style.overflow='hidden';document.getElementById('lbx').focus()}
+function closeLB(){lb.hidden=true;lbf.textContent='';document.body.style.overflow=''}
+document.getElementById('lbx').onclick=closeLB;lb.addEventListener('click',e=>{if(e.target===lb)closeLB()});addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)closeLB()});
+const SRC={instagram:'Instagram',youtube:'YouTube',facebook:'Facebook',video:'Film',image:'Still'};
+let vio;
+function card(r){const c=el('div','reel');c.tabIndex=0;c.setAttribute('role','button');c.setAttribute('aria-label','Watch '+(r.title||'reel'));c.dataset.cat=r.category||'';
+  const cover=okMedia(r.poster)||(r.type==='youtube'?'https://i.ytimg.com/vi/'+encodeURIComponent(r.ref)+'/hqdefault.jpg':'');
+  if(r.type==='video'){const v=el('video');v.muted=true;v.loop=true;v.playsInline=true;v.preload='none';v.src=okMedia(r.src);if(cover)v.poster=cover;v.setAttribute('aria-hidden','true');c.append(v);vio&&vio.observe(v)}
+  else if(r.type==='image'){const i=el('img');i.src=okMedia(r.src);i.alt=r.title||'';i.loading='lazy';c.append(i)}
+  else if(cover){const i=el('img');i.src=cover;i.alt='';i.loading='lazy';c.append(i)}
+  else {const g=el('div','glyph');g.innerHTML=IC[r.type]||'';c.append(g)}
+  if(r.type!=='image'){const s=el('div','src',SRC[r.type]);c.append(s);c.append(el('div','pb','▶'))}
+  const m=el('div','meta');if(r.category)m.append(el('small','',r.category));m.append(el('h4','',r.title||''));if(r.brand)m.append(el('div','by',r.brand));c.append(m);
+  const go=()=>openLB(r);c.onclick=go;c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};return c}
+function renderReels(R){
+  R=(R||[]).filter(r=>r&&r.visible!==false&&SRC[r.type]);
+  const sec=document.getElementById('work');if(!R.length)return;
+  sec.hidden=false;document.getElementById('navwork').hidden=false;
+  const rail=document.getElementById('rail');
+  vio='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play&&v.play().catch(()=>{})}else v.pause&&v.pause()}),{threshold:.5}):null;
+  const shown=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');shown.unobserve(e.target)}}),{threshold:.1});
+  const draw=cat=>{rail.textContent='';R.filter(r=>!cat||r.category===cat).forEach((r,i)=>{const c=card(r);c.style.transitionDelay=Math.min(i,6)*.07+'s';rail.append(c);shown.observe(c)});rail.scrollLeft=0};
+  const cats=[...new Set(R.map(r=>r.category).filter(Boolean))];const ch=document.getElementById('chips');
+  if(cats.length>1){[['All',''],...cats.map(c=>[c,c])].forEach(([l,v],i)=>{const b=el('button','chip',l);b.setAttribute('role','tab');b.setAttribute('aria-selected',i===0);b.onclick=()=>{ch.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-selected',x===b));draw(v)};ch.append(b)})}
+  draw('');
+  document.querySelectorAll('.rb').forEach(b=>b.onclick=()=>rail.scrollBy({left:(+b.dataset.d)*rail.clientWidth*.8,behavior:'smooth'}));
+  io.observe(sec.querySelector('.io'));
+}
+fetch('/content.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(!d)return;renderLinks(d.links||{});renderReels(d.reels)}).catch(()=>{});
+})();
 </script>
 </body>
 </html>

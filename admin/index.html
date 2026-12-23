@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>DJK Miracle — Admin</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#07070e;--panel:#10101c;--panel2:#171728;--line:rgba(255,255,255,.09);--text:#ecebff;--mute:#9a98bd;--pink:#ff2e88;--blue:#3d5afe;--cyan:#00e5ff;--ok:#2ee59d;--bad:#ff5470}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--ink);color:var(--text);font:15px/1.5 "Space Grotesk",system-ui,sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:-20% -10% auto;height:60vh;background:radial-gradient(50% 60% at 30% 30%,#3d5afe33,transparent),radial-gradient(40% 50% at 75% 20%,#ff2e8826,transparent);pointer-events:none;z-index:-1}
+h1,h2,h3{font-family:Syne,sans-serif;letter-spacing:-.01em}
+a{color:var(--cyan)}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:100px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);cursor:pointer;font-weight:500;white-space:nowrap;text-decoration:none;color:var(--text)}
+.btn:hover{background:rgba(255,255,255,.09)}
+.btn.pri{background:linear-gradient(135deg,var(--blue),var(--pink));border-color:transparent;color:#fff}
+.btn.pri:disabled{opacity:.45;cursor:not-allowed}
+.btn.sm{padding:7px 12px;font-size:13px}
+.btn.danger{color:var(--bad);border-color:#ff547055}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:24px}
+.box{width:min(560px,100%);background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:36px}
+.box h1{font-size:30px;margin:18px 0 6px}
+.box p{color:var(--mute)}
+label{display:block;font-size:13px;color:var(--mute);margin:18px 0 7px;letter-spacing:.02em}
+input[type=text],input[type=url],input[type=password],input[type=tel],input[type=email],select{width:100%;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:#0b0b15;outline:none}
+input:focus,select:focus{border-color:#3d5afe}
+.check{display:flex;gap:10px;align-items:center;margin-top:14px;color:var(--mute);font-size:14px}
+.err{color:var(--bad);margin-top:12px;font-size:14px;min-height:20px}
+details{margin-top:22px;background:#0b0b15;border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+summary{cursor:pointer;font-weight:600}
+ol{margin:12px 0 4px 20px;color:#c9c7e6}ol li{margin:7px 0}
+code{background:#1d1d33;padding:2px 6px;border-radius:6px;font-size:13px}
+/* app */
+header.top{position:sticky;top:0;z-index:20;background:rgba(7,7,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:16px;height:68px}
+header.top img{height:26px}
+header.top .sp{flex:1}
+.tabs{display:flex;gap:6px;margin:28px 0 22px}
+.tab{padding:10px 18px;border-radius:100px;border:1px solid var(--line);background:none;cursor:pointer;color:var(--mute)}
+.tab[aria-selected=true]{background:#fff;color:#07070e;border-color:#fff}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.bar h2{font-size:26px}
+.hint{color:var(--mute);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.item{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.item.off{opacity:.5}
+.pv{aspect-ratio:9/16;position:relative;background:linear-gradient(170deg,#1b1336,#0a0a12);display:grid;place-items:center;overflow:hidden}
+.pv img,.pv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pv .ty{position:absolute;top:10px;left:10px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:rgba(0,0,0,.55);padding:5px 9px;border-radius:100px}
+.pv .new{position:absolute;top:10px;right:10px;font-size:11px;background:var(--pink);padding:4px 8px;border-radius:100px}
+.pv .gl{font-size:46px;opacity:.25}
+.inf{padding:12px 14px 6px}
+.inf b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inf span{font-size:12px;color:var(--mute)}
+.acts{display:flex;gap:6px;padding:10px 12px 14px;flex-wrap:wrap}
+.empty{border:1px dashed rgba(255,255,255,.18);border-radius:22px;padding:50px 24px;text-align:center;color:var(--mute)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px;margin-bottom:18px}
+.card h3{font-size:18px;margin-bottom:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+/* publish dock */
+.dock{position:sticky;bottom:0;z-index:20;margin-top:40px;background:rgba(16,16,28,.92);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+.dock .wrap{display:flex;align-items:center;gap:14px;min-height:72px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.dock .st{flex:1;color:var(--mute);font-size:14px}
+.dock .st.ok{color:var(--ok)}.dock .st.bad{color:var(--bad)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--pink);margin-right:8px;vertical-align:middle}
+/* dialog */
+dialog{margin:auto;width:min(640px,calc(100% - 24px));max-height:calc(100vh - 24px);background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:24px;padding:28px}
+dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(6px)}
+dialog h2{font-size:24px;margin-bottom:6px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+.seg label{margin:0;padding:10px 14px;border:1px solid var(--line);border-radius:100px;cursor:pointer;color:var(--text);font-size:14px}
+.seg input{display:none}
+.seg label:has(input:checked){background:#fff;color:#07070e;border-color:#fff}
+.det{font-size:13px;margin-top:8px;min-height:18px}
+.det.ok{color:var(--ok)}.det.bad{color:var(--bad)}
+.drop{margin-top:6px;border:1px dashed rgba(255,255,255,.22);border-radius:16px;padding:18px;text-align:center;color:var(--mute);cursor:pointer;display:block}
+.drop:hover{border-color:var(--cyan)}
+.drop input{display:none}
+.thumb{display:flex;gap:12px;align-items:center;margin-top:10px}
+.thumb img,.thumb video{width:64px;aspect-ratio:9/16;object-fit:cover;border-radius:10px;background:#000}
+.dact{display:flex;justify-content:flex-end;gap:10px;margin-top:26px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#fff;color:#07070e;padding:12px 20px;border-radius:100px;font-weight:500;z-index:50;box-shadow:0 20px 60px -10px #000}
+[hidden]{display:none!important}
+@media (max-width:640px){.two{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr);gap:10px}header.top .hide-sm{display:none}.box{padding:26px}.acts .btn.sm{padding:6px 9px}}
+</style>
+</head>
+<body>
+
+<!-- ============ sign in ============ -->
+<section id="login" hidden>
+  <div class="box">
+    <img src="/logo-white.png" alt="DJK Miracle" style="height:28px">
+    <h1>Website admin</h1>
+    <p>Add reels, videos and photos, and edit your social links. Changes go live on djkmiracle.com about a minute after you publish.</p>
+    <form id="loginForm">
+      <label for="tok">GitHub access key</label>
+      <input id="tok" type="password" autocomplete="off" placeholder="github_pat_…" required>
+      <div class="check"><input id="remember" type="checkbox" checked><span>Keep me signed in on this device</span></div>
+      <div class="err" id="loginErr"></div>
+      <button class="btn pri" type="submit" id="loginBtn" style="margin-top:6px">Sign in</button>
+    </form>
+    <details>
+      <summary>How to get your access key (one time, 2 minutes)</summary>
+      <ol>
+        <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> (sign in to GitHub if asked).</li>
+        <li><b>Token name:</b> <code>DJK website admin</code>. <b>Expiration:</b> pick 1 year (or the longest offered).</li>
+        <li><b>Repository access:</b> choose <b>Only select repositories</b> → pick <code>djkmiracle-website</code>.</li>
+        <li><b>Permissions → Repository permissions → Contents:</b> set to <b>Read and write</b>. Leave everything else.</li>
+        <li>Click <b>Generate token</b>, copy it, paste it above, and sign in.</li>
+      </ol>
+      <p style="margin-top:10px;font-size:13px">The key only works on the website repository. Never share it. If it leaks, delete it on the same GitHub page and make a new one.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ============ app ============ -->
+<div id="app" hidden>
+<header class="top"><div class="wrap">
+  <img src="/logo-white.png" alt="DJK Miracle"><span class="hint hide-sm">Admin</span>
+  <span class="sp"></span>
+  <a class="btn sm" href="/" target="_blank" rel="noopener">View site ↗</a>
+  <button class="btn sm" id="logout">Sign out</button>
+</div></header>
+
+<main class="wrap">
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-tab="media" aria-selected="true">Reels &amp; media</button>
+    <button class="tab" role="tab" data-tab="links" aria-selected="false">Social links</button>
+  </div>
+
+  <section data-panel="media">
+    <div class="bar">
+      <div><h2>Reels &amp; media</h2><p class="hint">Shown on the homepage in this order, in a 9:16 reel row. Tip: Instagram or YouTube links are best for reels; they cost no hosting.</p></div>
+      <button class="btn pri" id="addBtn">+ Add reel / photo</button>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>No reels yet. Click <b>+ Add reel / photo</b> to add your first one.<br>The “Our work” section stays hidden on the site until you publish at least one.</div>
+  </section>
+
+  <section data-panel="links" hidden>
+    <div class="bar"><div><h2>Social links</h2><p class="hint">Leave a box empty to hide that button on the site.</p></div></div>
+    <div class="card">
+      <h3>DJK Miracle</h3>
+      <div class="two">
+        <div><label for="l_instagram">Instagram page link</label><input id="l_instagram" type="url" placeholder="https://www.instagram.com/djkmiracle/"></div>
+        <div><label for="l_facebook">Facebook page link</label><input id="l_facebook" type="url" placeholder="https://www.facebook.com/yourpage"></div>
+        <div><label for="l_youtube">YouTube channel link</label><input id="l_youtube" type="url" placeholder="https://www.youtube.com/@yourchannel"></div>
+        <div><label for="l_whatsapp">WhatsApp number (business)</label><input id="l_whatsapp" type="tel" placeholder="+91 98xxxxxxxx"></div>
+        <div><label for="l_email">Contact email</label><input id="l_email" type="email" placeholder="contact@djkmiracle.com"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Miracle Eyewear</h3>
+      <div class="two">
+        <div><label for="l_eyewearInstagram">Instagram page link</label><input id="l_eyewearInstagram" type="url" placeholder="https://www.instagram.com/miracleeyewear/"></div>
+        <div><label for="l_eyewearFacebook">Facebook page link</label><input id="l_eyewearFacebook" type="url" placeholder="https://www.facebook.com/…"></div>
+        <div><label for="l_eyewearWebsite">Website / shop link</label><input id="l_eyewearWebsite" type="url" placeholder="https://…"></div>
+      </div>
+    </div>
+    <p class="err" id="linkErr"></p>
+  </section>
+</main>
+
+<div class="dock"><div class="wrap">
+  <div class="st" id="status">Everything is published.</div>
+  <button class="btn" id="discard" hidden>Discard changes</button>
+  <button class="btn pri" id="publish" disabled>Publish to website</button>
+</div></div>
+</div>
+
+<!-- ============ add / edit dialog ============ -->
+<dialog id="dlg">
+  <form id="itemForm" method="dialog">
+    <h2 id="dlgTitle">Add reel / photo</h2>
+    <p class="hint">Vertical 9:16 looks best.</p>
+    <div class="seg" id="kindSeg">
+      <label><input type="radio" name="kind" value="link" checked>Paste a link</label>
+      <label><input type="radio" name="kind" value="video">Upload video</label>
+      <label><input type="radio" name="kind" value="image">Upload photo</label>
+    </div>
+
+    <div data-k="link">
+      <label for="f_url">Instagram reel, YouTube Short or Facebook video link</label>
+      <input id="f_url" type="url" placeholder="https://www.instagram.com/reel/…">
+      <div class="det" id="urlDet"></div>
+    </div>
+    <div data-k="video" hidden>
+      <label>Video file (MP4, up to 20 MB)</label>
+      <label class="drop"><input id="f_video" type="file" accept="video/mp4,video/webm,video/quicktime"><span id="videoLbl">Tap to choose a video</span></label>
+      <div class="thumb" id="videoThumb" hidden></div>
+      <p class="hint" style="margin-top:8px">Bigger or longer video? Post it on Instagram or YouTube and use “Paste a link”.</p>
+    </div>
+    <div data-k="image" hidden>
+      <label>Photo (JPG, PNG or WebP)</label>
+      <label class="drop"><input id="f_image" type="file" accept="image/*"><span id="imageLbl">Tap to choose a photo</span></label>
+      <div class="thumb" id="imageThumb" hidden></div>
+    </div>
+    <div data-k="cover">
+      <label id="coverLbl0">Cover image (optional, recommended for Instagram links)</label>
+      <label class="drop"><input id="f_cover" type="file" accept="image/*"><span id="coverLbl">Tap to choose a cover</span></label>
+      <div class="thumb" id="coverThumb" hidden></div>
+    </div>
+
+    <div class="two">
+      <div><label for="f_title">Title</label><input id="f_title" type="text" maxlength="80" placeholder="e.g. Festive campaign film" required></div>
+      <div><label for="f_brand">Brand / client / artist</label><input id="f_brand" type="text" maxlength="60" placeholder="e.g. Brand name"></div>
+      <div><label for="f_cat">Category</label><input id="f_cat" type="text" maxlength="30" list="cats" placeholder="Ad Film"><datalist id="cats"><option>Ad Film</option><option>Celebrity Campaign</option><option>Endorsement</option><option>Music</option><option>Event</option><option>Behind the Scenes</option><option>Eyewear</option></datalist></div>
+      <div><label>&nbsp;</label><div class="check" style="margin-top:12px"><input id="f_vis" type="checkbox" checked><span>Show on website</span></div></div>
+    </div>
+    <div class="err" id="dlgErr"></div>
+    <div class="dact"><button class="btn" type="button" id="cancel">Cancel</button><button class="btn pri" type="submit" id="save">Add</button></div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const OWNER='iamdhirajk18-cpu',REPO='djkmiracle-website',BRANCH='main',API='https://api.github.com/repos/'+OWNER+'/'+REPO;
+const MAX_VIDEO=20*1024*1024;
+const $=id=>document.getElementById(id);
+const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
+let token=localStorage.getItem('djkTok')||sessionStorage.getItem('djkTok')||'';
+let data=null,saved='',pending={},existingMedia=new Set(),editing=-1;
+const LINK_KEYS=['instagram','facebook','youtube','whatsapp','email','eyewearInstagram','eyewearFacebook','eyewearWebsite'];
+
+function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,2600)}
+async function gh(path,opt={}){
+  const r=await fetch(path.startsWith('http')?path:API+path,{...opt,headers:{'Authorization':'Bearer '+token,'Accept':opt.raw?'application/vnd.github.raw+json':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(opt.body?{'Content-Type':'application/json'}:{})}});
+  if(!r.ok){let m='';try{m=(await r.json()).message}catch(e){}const er=new Error(m||('HTTP '+r.status));er.status=r.status;throw er}
+  return opt.raw?r.text():r.status===204?null:r.json();
+}
+// ---------- sign in ----------
+async function signIn(t,remember){
+  token=t.trim();
+  const repo=await gh('');
+  if(!repo.permissions||!repo.permissions.push)throw new Error('This key can read but not edit the website. Set Contents to “Read and write”.');
+  (remember?localStorage:sessionStorage).setItem('djkTok',token);
+  await load();$('login').hidden=true;$('app').hidden=false;
+}
+$('loginForm').onsubmit=async e=>{e.preventDefault();$('loginErr').textContent='';$('loginBtn').disabled=true;$('loginBtn').textContent='Checking…';
+  try{await signIn($('tok').value,$('remember').checked)}catch(er){$('loginErr').textContent=er.status===401?'That key is not valid or has expired.':er.status===404?'This key has no access to the djkmiracle-website repository. Check step 3.':er.message}
+  $('loginBtn').disabled=false;$('loginBtn').textContent='Sign in'};
+$('logout').onclick=()=>{if(dirty()&&!confirm('You have unpublished changes. Sign out anyway?'))return;localStorage.removeItem('djkTok');sessionStorage.removeItem('djkTok');location.reload()};
+
+// ---------- load ----------
+async function load(){
+  const txt=await gh('/contents/content.json?ref='+BRANCH,{raw:true});
+  data=JSON.parse(txt);data.links=data.links||{};data.reels=data.reels||[];
+  saved=JSON.stringify(data);pending={};
+  existingMedia=new Set(data.reels.flatMap(r=>[r.src,r.poster]).filter(p=>p&&p.startsWith('media/')));
+  LINK_KEYS.forEach(k=>$('l_'+k).value=data.links[k]||'');
+  render();
+}
+function dirty(){return JSON.stringify(data)!==saved}
+function setStatus(m,cls){const s=$('status');s.className='st'+(cls?' '+cls:'');s.innerHTML='';if(cls==='dirty'){s.append(el('span','dot'))}s.append(document.createTextNode(m))}
+function refreshDock(){const d=dirty();$('publish').disabled=!d;$('discard').hidden=!d;if(d)setStatus('You have unpublished changes.','dirty');}
+addEventListener('beforeunload',e=>{if(data&&dirty()){e.preventDefault();e.returnValue=''}});
+
+// ---------- url parsing ----------
+function parseLink(u){
+  let x;try{x=new URL(u.trim())}catch(e){return null}
+  if(x.protocol!=='https:'&&x.protocol!=='http:')return null;
+  const h=x.hostname.replace(/^(www|m)\./,'');
+  if(h==='instagram.com'){const m=x.pathname.match(/^\/(?:[A-Za-z0-9._]+\/)?(reel|reels|p|tv)\/([A-Za-z0-9_-]{5,})/);if(m)return{type:'instagram',ref:m[2],kind:m[1]==='p'?'p':'reel',url:'https://www.instagram.com/'+(m[1]==='p'?'p':'reel')+'/'+m[2]+'/'}}
+  if(h==='youtube.com'||h==='youtu.be'||h==='youtube-nocookie.com'){let id='';if(h==='youtu.be')id=x.pathname.slice(1);else{const m=x.pathname.match(/^\/(?:shorts|embed|live)\/([A-Za-z0-9_-]{6,})/);id=m?m[1]:(x.searchParams.get('v')||'')}id=id.split('/')[0];if(/^[A-Za-z0-9_-]{6,}$/.test(id))return{type:'youtube',ref:id,url:'https://www.youtube.com/shorts/'+id}}
+  if(h==='facebook.com'||h==='fb.watch'||h==='web.facebook.com'){x.protocol='https:';return{type:'facebook',ref:'',url:x.href}}
+  return null;
+}
+const TYPE_LBL={instagram:'Instagram',youtube:'YouTube',facebook:'Facebook',video:'Video',image:'Photo'};
+
+// ---------- render list ----------
+function previewSrc(r){
+  const p=r.poster||((r.type==='image')?r.src:'');
+  if(p)return pending[p]?pending[p].url:'/'+p;
+  if(r.type==='youtube')return 'https://i.ytimg.com/vi/'+encodeURIComponent(r.ref)+'/hqdefault.jpg';
+  return '';
+}
+function render(){
+  const g=$('grid');g.textContent='';$('empty').hidden=data.reels.length>0;
+  data.reels.forEach((r,i)=>{
+    const it=el('div','item'+(r.visible===false?' off':''));const pv=el('div','pv');
+    const src=previewSrc(r);
+    if(src){const im=el('img');im.src=src;im.alt='';im.loading='lazy';pv.append(im)}
+    else if(r.type==='video'){const v=el('video');v.src=pending[r.src]?pending[r.src].url:'/'+r.src;v.muted=true;v.preload='metadata';pv.append(v)}
+    else pv.append(el('div','gl','▶'));
+    pv.append(el('div','ty',TYPE_LBL[r.type]||r.type));
+    if((r.src&&pending[r.src])||(r.poster&&pending[r.poster])||!JSON.parse(saved).reels.some(o=>o.id===r.id))pv.append(el('div','new','new'));
+    it.append(pv);
+    const inf=el('div','inf');inf.append(el('b','',r.title||'(no title)'));inf.append(el('span','',[r.category,r.brand].filter(Boolean).join(' · ')||' '));
+    if(r.visible===false)inf.append(el('span','',' · hidden'));it.append(inf);
+    const a=el('div','acts');
+    const mk=(t,f,c,lbl)=>{const b=el('button','btn sm'+(c?' '+c:''),t);b.type='button';b.onclick=f;if(lbl)b.setAttribute('aria-label',lbl);a.append(b);return b};
+    mk('←',()=>move(i,-1),'','Move earlier').disabled=i===0;
+    mk('→',()=>move(i,1),'','Move later').disabled=i===data.reels.length-1;
+    mk('Edit',()=>openDlg(i));
+    mk(r.visible===false?'Show':'Hide',()=>{r.visible=r.visible===false;render()});
+    mk('Delete',()=>{if(confirm('Delete “'+(r.title||'this item')+'”?')){dropMedia(r);data.reels.splice(i,1);render()}},'danger');
+    it.append(a);g.append(it);
+  });
+  refreshDock();
+}
+function move(i,d){const j=i+d;[data.reels[i],data.reels[j]]=[data.reels[j],data.reels[i]];render()}
+function dropMedia(r){[r.src,r.poster].forEach(p=>{if(p&&pending[p]){URL.revokeObjectURL(pending[p].url);delete pending[p]}})}
+
+// ---------- tabs + links ----------
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));document.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==t.dataset.tab)});
+LINK_KEYS.forEach(k=>$('l_'+k).addEventListener('input',()=>{const v=$('l_'+k).value.trim();if(v)data.links[k]=v;else data.links[k]='';refreshDock()}));
+function checkLinks(){
+  for(const k of LINK_KEYS){const v=(data.links[k]||'').trim();if(!v)continue;
+    if(k==='whatsapp'){if(v.replace(/\D/g,'').length<10)return 'WhatsApp number looks too short.';continue}
+    if(k==='email'){if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v))return 'Contact email is not valid.';continue}
+    try{const u=new URL(v);if(u.protocol!=='https:')return 'Links must start with https:// ('+k+').'}catch(e){return 'This link is not valid: '+v}}
+  return '';
+}
+
+// ---------- media processing ----------
+function slug(s){return (s||'item').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'item'}
+function stamp(){return new Date().toISOString().replace(/[-:T]/g,'').slice(0,14)}
+function loadImg(src){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('Could not read this image.'));i.src=src})}
+function canvasBlob(cv){return new Promise(ok=>cv.toBlob(b=>{if(b&&b.type==='image/webp')ok({blob:b,ext:'webp'});else cv.toBlob(j=>ok({blob:j,ext:'jpg'}),'image/jpeg',.86)},'image/webp',.84))}
+async function shrink(source,w,h,max){const k=Math.min(1,max/Math.max(w,h));const cv=document.createElement('canvas');cv.width=Math.round(w*k);cv.height=Math.round(h*k);cv.getContext('2d').drawImage(source,0,0,cv.width,cv.height);return canvasBlob(cv)}
+async function processImage(file,max){const u=URL.createObjectURL(file);try{const i=await loadImg(u);return await shrink(i,i.naturalWidth,i.naturalHeight,max)}finally{URL.revokeObjectURL(u)}}
+function videoPoster(url){return new Promise((ok,no)=>{const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.src=url;
+  v.onloadeddata=()=>{v.currentTime=Math.min(.6,(v.duration||1)/3)};v.onseeked=async()=>{try{ok(await shrink(v,v.videoWidth,v.videoHeight,1080))}catch(e){no(e)}};v.onerror=()=>no(new Error('This video format cannot be read in this browser. Use MP4.'))})}
+function thumb(box,url,isVideo,label){box.textContent='';box.hidden=false;const m=el(isVideo?'video':'img');m.src=url;if(isVideo){m.muted=true;m.preload='metadata'}box.append(m);box.append(el('span','hint',label))}
+
+// ---------- dialog ----------
+let draft={};
+function kind(){return document.querySelector('input[name=kind]:checked').value}
+function syncKind(){const k=kind();document.querySelectorAll('[data-k]').forEach(d=>{d.hidden=d.dataset.k==='cover'?k==='image':d.dataset.k!==k});$('coverLbl0').textContent=k==='video'?'Cover image (optional, we take one from the video if empty)':'Cover image (optional, recommended for Instagram links)'}
+document.querySelectorAll('input[name=kind]').forEach(r=>r.onchange=syncKind);
+function openDlg(i){
+  editing=i;const r=i>=0?data.reels[i]:null;draft={};$('dlgErr').textContent='';$('itemForm').reset();
+  ['videoThumb','imageThumb','coverThumb'].forEach(t=>{$(t).hidden=true;$(t).textContent=''});
+  $('videoLbl').textContent='Tap to choose a video';$('imageLbl').textContent='Tap to choose a photo';$('coverLbl').textContent='Tap to choose a cover';
+  $('dlgTitle').textContent=r?'Edit item':'Add reel / photo';$('save').textContent=r?'Save':'Add';
+  const k=r?(r.type==='video'?'video':r.type==='image'?'image':'link'):'link';
+  document.querySelector('input[name=kind][value='+k+']').checked=true;document.querySelectorAll('input[name=kind]').forEach(x=>x.disabled=!!r);
+  if(r){$('f_url').value=r.type==='video'||r.type==='image'?'':r.url||'';$('f_title').value=r.title||'';$('f_brand').value=r.brand||'';$('f_cat').value=r.category||'';$('f_vis').checked=r.visible!==false;
+    const ps=previewSrc(r);if(ps)thumb($('coverThumb'),ps,false,'Current cover. Choose a file to replace it.')}
+  $('urlDet').textContent='';$('urlDet').className='det';if(r&&k==='link')detect();
+  syncKind();$('dlg').showModal();
+}
+function detect(){const v=$('f_url').value.trim(),d=$('urlDet');if(!v){d.textContent='';return}const p=parseLink(v);d.className='det '+(p?'ok':'bad');d.textContent=p?'✓ '+TYPE_LBL[p.type]+' link detected':'Not a supported link. Use an Instagram reel/post, YouTube or Facebook video link.'}
+$('f_url').addEventListener('input',detect);
+$('cancel').onclick=()=>{if(draft.media)URL.revokeObjectURL(draft.media.url);if(draft.cover)URL.revokeObjectURL(draft.cover.url);$('dlg').close()};
+$('f_video').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('dlgErr').textContent='';
+  if(f.size>MAX_VIDEO){$('dlgErr').textContent='This video is '+(f.size/1048576).toFixed(1)+' MB. The limit is 20 MB. Post it on Instagram/YouTube and paste the link instead, or compress it.';e.target.value='';return}
+  const url=URL.createObjectURL(f);draft.media={blob:f,ext:(f.name.split('.').pop()||'mp4').toLowerCase().replace(/[^a-z0-9]/g,'')||'mp4',url};
+  $('videoLbl').textContent=f.name+' · '+(f.size/1048576).toFixed(1)+' MB';thumb($('videoThumb'),url,true,'Ready');
+  if(!draft.cover){try{const p=await videoPoster(url);draft.autoCover={...p,url:URL.createObjectURL(p.blob)}}catch(er){$('dlgErr').textContent=er.message}}};
+$('f_image').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('dlgErr').textContent='';try{const p=await processImage(f,1600);draft.media={...p,url:URL.createObjectURL(p.blob)};$('imageLbl').textContent=f.name;thumb($('imageThumb'),draft.media.url,false,'Optimised: '+(p.blob.size/1024).toFixed(0)+' KB')}catch(er){$('dlgErr').textContent=er.message}};
+$('f_cover').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const p=await processImage(f,1080);draft.cover={...p,url:URL.createObjectURL(p.blob)};$('coverLbl').textContent=f.name;thumb($('coverThumb'),draft.cover.url,false,'New cover')}catch(er){$('dlgErr').textContent=er.message}};
+$('itemForm').onsubmit=e=>{
+  e.preventDefault();const k=kind(),old=editing>=0?data.reels[editing]:null;$('dlgErr').textContent='';
+  const r=old?{...old}:{id:Date.now().toString(36)+Math.random().toString(36).slice(2,6)};
+  r.title=$('f_title').value.trim();r.brand=$('f_brand').value.trim();r.category=$('f_cat').value.trim();r.visible=$('f_vis').checked;
+  if(!r.title){$('dlgErr').textContent='Add a title.';return}
+  const base='media/'+stamp()+'-'+slug(r.title);
+  if(k==='link'){const p=parseLink($('f_url').value);if(!p){$('dlgErr').textContent='Paste a valid Instagram, YouTube or Facebook link.';return}Object.assign(r,p);delete r.src}
+  else{ if(!old&&!draft.media){$('dlgErr').textContent='Choose a file first.';return}
+    r.type=k;delete r.url;delete r.ref;delete r.kind;
+    if(draft.media){if(old)dropMedia({src:old.src});r.src=base+'.'+draft.media.ext;pending[r.src]=draft.media}}
+  const cov=draft.cover||(k==='video'&&!r.poster?draft.autoCover:null);
+  if(k==='image'){delete r.poster}
+  else if(cov){if(old&&old.poster)dropMedia({poster:old.poster});r.poster=base+'-cover.'+cov.ext;pending[r.poster]=cov}
+  if(old)data.reels[editing]=r;else data.reels.unshift(r);
+  $('dlg').close();render();toast(old?'Saved. Remember to publish.':'Added. Remember to publish.');
+};
+$('addBtn').onclick=()=>openDlg(-1);
+
+// ---------- publish (one commit via Git Data API) ----------
+function b64(buf){const b=new Uint8Array(buf);let s='';for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(s)}
+$('discard').onclick=async()=>{if(!confirm('Discard all unpublished changes?'))return;Object.values(pending).forEach(p=>URL.revokeObjectURL(p.url));await load();toast('Changes discarded.')};
+$('publish').onclick=async()=>{
+  const le=checkLinks();$('linkErr').textContent=le;if(le){document.querySelector('[data-tab=links]').click();setStatus(le,'bad');return}
+  const btn=$('publish');btn.disabled=true;$('discard').hidden=true;
+  try{
+    const used=new Set(data.reels.flatMap(r=>[r.src,r.poster]).filter(Boolean));
+    const files=Object.entries(pending).filter(([p])=>used.has(p));
+    const tree=[];let n=0;
+    for(const [path,f] of files){n++;setStatus('Uploading '+n+' of '+files.length+'…');
+      const blob=await gh('/git/blobs',{method:'POST',body:JSON.stringify({content:b64(await f.blob.arrayBuffer()),encoding:'base64'})});
+      tree.push({path,mode:'100644',type:'blob',sha:blob.sha})}
+    [...existingMedia].filter(p=>!used.has(p)).forEach(p=>tree.push({path:p,mode:'100644',type:'blob',sha:null}));
+    data.updatedAt=new Date().toISOString();
+    const json=JSON.stringify(data,null,2)+'\n';
+    tree.push({path:'content.json',mode:'100644',type:'blob',content:json});
+    setStatus('Saving…');
+    const ref=await gh('/git/ref/heads/'+BRANCH);const head=ref.object.sha;
+    const commit=await gh('/git/commits/'+head);
+    const t=await gh('/git/trees',{method:'POST',body:JSON.stringify({base_tree:commit.tree.sha,tree})});
+    const c=await gh('/git/commits',{method:'POST',body:JSON.stringify({message:'Admin: update website content',tree:t.sha,parents:[head]})});
+    await gh('/git/refs/heads/'+BRANCH,{method:'PATCH',body:JSON.stringify({sha:c.sha})});
+    Object.values(pending).forEach(p=>URL.revokeObjectURL(p.url));
+    saved=JSON.stringify(data);pending={};existingMedia=used;render();
+    setStatus('Published. Going live on djkmiracle.com…','ok');toast('Published!');
+    waitLive(data.updatedAt);
+  }catch(er){setStatus('Publish failed: '+(er.status===401?'your access key expired. Sign out and sign in with a new key.':er.message)+' Nothing was lost; try again.','bad');refreshDockKeep()}
+};
+function refreshDockKeep(){$('publish').disabled=!dirty();$('discard').hidden=!dirty()}
+async function waitLive(stampV){
+  for(let i=0;i<36;i++){await new Promise(r=>setTimeout(r,5000));
+    try{const r=await fetch('/content.json?t='+Date.now(),{cache:'no-store'});const d=await r.json();if(d.updatedAt===stampV){if(!dirty())setStatus('✓ Live on djkmiracle.com','ok');return}}catch(e){}}
+  if(!dirty())setStatus('Published. The site is still updating; check again in a minute.','ok');
+}
+
+// ---------- start ----------
+(async()=>{
+  if(token){try{await signIn(token,!!localStorage.getItem('djkTok'));return}catch(e){localStorage.removeItem('djkTok');sessionStorage.removeItem('djkTok');token=''}}
+  $('login').hidden=false;
+})();
+</script>
+</body>
+</html>
