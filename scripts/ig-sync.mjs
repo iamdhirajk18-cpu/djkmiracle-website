@@ -31,10 +31,11 @@ async function igUserId() {
   const j = await api('/me/accounts', { fields: 'id,name,access_token,instagram_business_account{id,username}', limit: '50' });
   const pages = (j.data || []).filter(p => p.instagram_business_account);
   const hit = (process.env.IG_USER_ID && pages.find(p => p.instagram_business_account.id === process.env.IG_USER_ID))
-    || pages.find(p => (p.instagram_business_account.username || '').toLowerCase() === WANT) || pages[0];
+    || pages.find(p => (p.instagram_business_account.username || '').toLowerCase() === WANT);
   if (!hit) {
-    if (process.env.IG_USER_ID) return process.env.IG_USER_ID;
-    throw new Error('No Instagram professional account is linked to the Facebook Pages this token can see.');
+    // Never fall back to another account (e.g. @miracleeyewear): stop without changing the site.
+    const seen = pages.map(p => `@${p.instagram_business_account.username} (Page "${p.name}")`).join(', ') || 'none';
+    throw new Error(`@${WANT} is not visible to this token. Accounts it can see: ${seen}. Give the token access to the DJK Miracle Page and @${WANT}.`);
   }
   PAGE = { id: hit.id, name: hit.name, access_token: hit.access_token };
   const ig = hit.instagram_business_account;
