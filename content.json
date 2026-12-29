@@ -17,5 +17,11 @@
     "collabs": true,
     "max": 12,
     "hidden": []
+  },
+  "facebookAutoPost": {
+    "enabled": true,
+    "collabs": true,
+    "own": false,
+    "since": ""
   }
 }

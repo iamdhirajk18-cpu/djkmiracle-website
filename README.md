@@ -22,5 +22,11 @@ posts (`/{ig-user-id}/collaborative_media`) through the Instagram API with Faceb
 Login, saves cover images to `media/ig/`, and writes `instagram.json`. The homepage
 merges them into "Campaigns & ad films"; each card links to the post on Instagram.
 Repository secret required: `IG_TOKEN` (a long-lived or system-user token with
-`instagram_basic`, `pages_show_list`, `pages_read_engagement`). `IG_USER_ID` is optional.
+`instagram_basic`, `pages_show_list`, `pages_read_engagement`, and `pages_manage_posts` for
+Facebook sharing). `IG_USER_ID` is optional.
+
+When `content.json` -> `facebookAutoPost.enabled` is true, new collab posts (and own posts if
+`own` is true) are also shared to the linked Facebook Page as link posts crediting the
+collaborator, at most 2 per run; `facebook-posted.json` records what was shared so nothing
+is posted twice.
 With no `IG_TOKEN` the job exits without changes.

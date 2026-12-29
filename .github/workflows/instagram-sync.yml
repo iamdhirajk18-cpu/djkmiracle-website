@@ -28,7 +28,7 @@ jobs:
         run: node scripts/ig-sync.mjs
       - name: Commit changes
         run: |
-          git add -A instagram.json media/ig
+          git add -A instagram.json media/ig facebook-posted.json
           if git diff --cached --quiet; then echo "Nothing to commit"; exit 0; fi
           git config user.name "djk-instagram-sync"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
